@@ -31,24 +31,4 @@ window.UE_UPDATES = [
 This is where we'll post updates, announcements, new episodes and everything else going on behind the scenes. Check back often — and follow us on YouTube, TikTok and Instagram so you never miss an encounter.`,
     link: { label: "Subscribe on YouTube", url: "https://www.youtube.com/@OfficialUnknownEncounters?sub_confirmation=1" },
   },
-
-  {
-    title: "Example: New video drop",
-    date: "2026-12-01",
-    tag: "Video",
-    body: `This is an example post showing how a video update looks. Paste a YouTube link or ID into the "youtube" field and it embeds right here.
-
-Delete this post once you've added your own.`,
-    // youtube: "https://www.youtube.com/watch?v=VIDEO_ID_HERE",
-    link: { label: "Go to our channel", url: "https://www.youtube.com/@OfficialUnknownEncounters" },
-  },
-
-  {
-    title: "Example: Merch is coming",
-    date: "2026-11-20",
-    tag: "Behind the Scenes",
-    body: `Another example post. Use updates like this to tease what's next — merch, investigations, collabs, livestreams, anything.
-
-Delete this post once you've added your own.`,
-  },
 ];
