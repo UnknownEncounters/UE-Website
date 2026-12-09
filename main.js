@@ -1,3 +1,33 @@
+// Scrolling banners: repeat the text until it covers the screen, then slide by exactly one copy.
+(function () {
+  const SPEED = 60; // pixels per second
+  const tracks = [...document.querySelectorAll(".marquee")];
+  const originals = tracks.map((t) => t.querySelector(".marquee-group").cloneNode(true));
+
+  function fill() {
+    tracks.forEach((track, i) => {
+      track.replaceChildren(originals[i].cloneNode(true));
+      const group = track.firstElementChild;
+      const w = group.getBoundingClientRect().width;
+      if (!w) return;
+      const viewport = track.parentElement.clientWidth;
+      const copies = Math.ceil(viewport / w) + 1;
+      for (let c = 0; c < copies; c++) {
+        const clone = originals[i].cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        track.appendChild(clone);
+      }
+      track.style.setProperty("--marquee-shift", w + "px");
+      track.style.setProperty("--marquee-time", (w / SPEED) + "s");
+    });
+  }
+
+  let timer;
+  window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(fill, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fill);
+  fill();
+})();
+
 (function () {
   const PAGE_SIZE = 6;
   const list = document.getElementById("updates-list");

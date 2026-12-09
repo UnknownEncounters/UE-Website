@@ -43,14 +43,15 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppe
 
 /* Marquees */
 .announce, .strip { overflow: hidden; white-space: nowrap; }
-.announce-track, .strip-track { display: inline-flex; animation: marquee 30s linear infinite; }
+.announce-track, .strip-track { display: inline-flex; animation: marquee var(--marquee-time, 30s) linear infinite; }
+.marquee-group { display: inline-flex; flex-shrink: 0; }
 .announce { background: var(--accent); color: #0a0a0a; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 8px 0; }
 .announce-track span { padding: 0 18px; }
 .strip { border-block: 1px solid var(--line); padding: 18px 0; background: var(--bg-2); }
-.strip-track { animation-duration: 40s; }
 .strip-track span { font-family: var(--display); font-size: clamp(28px, 5vw, 56px); padding: 0 24px; color: transparent; -webkit-text-stroke: 1px var(--accent); }
 .strip-track .dot { color: var(--accent); -webkit-text-stroke: 0; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+/* --marquee-shift is set by main.js to the exact width of one text group, so the loop is seamless. */
+@keyframes marquee { to { transform: translateX(calc(-1 * var(--marquee-shift, 50%))); } }
 
 /* Header */
 .site-header {
